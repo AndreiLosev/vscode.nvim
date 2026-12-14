@@ -22,3 +22,31 @@ jobs:
 
       - name: Run colorscheme tests
         run: ./tests/run.sh
+
+  php-highlights:
+    name: php treesitter highlights
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Neovim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y neovim
+
+      - name: Fetch nvim-treesitter runtime
+        run: |
+          git clone --depth 1 https://github.com/nvim-treesitter/nvim-treesitter.git /tmp/nvim-treesitter
+          echo "NVIM_TS_RUNTIME=/tmp/nvim-treesitter/runtime" >> "${GITHUB_ENV}"
+
+      - name: Install PHP parsers
+        run: |
+          nvim --headless --clean \
+            --cmd "set rtp+=/tmp/nvim-treesitter" \
+            --cmd "lua require('nvim-treesitter').setup()" \
+            --cmd "lua require('nvim-treesitter.install').install('php')" \
+            --cmd "sleep 8" \
+            --cmd "qa"
+
+      - name: Run PHP highlight tests
+        run: ./tests/run_php.sh

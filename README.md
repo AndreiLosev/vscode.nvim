@@ -66,6 +66,30 @@ this mimics the behavior of VSCode's default theme more closely. Be aware that
 this is not a perfect solution but as far as we know, there is no better way to
 achieve this and most popular themes are doing the same thing.
 
+### PHP (VS Code Dark+)
+
+PHP uses [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`:TSInstall php`).
+On colorscheme load, `after/queries/php/highlights.scm` is applied via `vim.treesitter.query.set()` so
+that:
+
+- `use` / `return` / namespace path segments match Dark+ (blue keywords, neutral `App\Foo\` prefixes, teal types)
+- `new ClassName` uses type color (teal), not generic constructor blue
+
+For parity with VS Code **semantic** highlighting, enable LSP semantic tokens (e.g. [Intelephense](https://github.com/bmewburn/vscode-intelephense)):
+
+```lua
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client:supports_method('textDocument/semanticTokens') then
+      vim.lsp.semantic_tokens.start(args.buf, args.data.client_id)
+    end
+  end,
+})
+```
+
+PHP highlight fixtures are checked by `./tests/run_php.sh` (requires nvim-treesitter runtime and installed `php` parser).
+
 ## 🚀 Usage
 
 ```lua
@@ -114,7 +138,7 @@ require('vscode').setup({
 -- require('vscode').load()
 
 -- load the theme without affecting devicon colors.
-vim.cmd.colorscheme "vscode"
+vim.cmd.colorscheme "vscode_dark_plus"
 ```
 
 If you are using [`lualine`](https://github.com/hoob3rt/lualine.nvim), you can also enable the provided theme:

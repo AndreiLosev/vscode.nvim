@@ -9,6 +9,25 @@ local utils = require('vscode.utils')
 -- Pass setup to config module
 vscode.setup = config.setup
 
+---@private
+vscode.apply_treesitter_query_extends = function()
+    if not vim.treesitter or not vim.treesitter.query or not vim.treesitter.query.set then
+        return
+    end
+
+    local paths = vim.api.nvim_get_runtime_file('after/queries/php/highlights.scm', false)
+    if #paths == 0 then
+        return
+    end
+
+    local text = table.concat(vim.fn.readfile(paths[1]), '\n')
+    if text == '' then
+        return
+    end
+
+    vim.treesitter.query.set('php', 'highlights', text)
+end
+
 -- Load colorscheme with a given or default style
 ---@param style? string
 vscode.load = function(style)
@@ -18,7 +37,7 @@ vscode.load = function(style)
     end
 
     vim.o.termguicolors = true
-    vim.g.colors_name = 'vscode'
+    vim.g.colors_name = 'vscode_dark_plus'
 
     local background = style or config.opts.style
     if background then
@@ -31,6 +50,7 @@ vscode.load = function(style)
 
     theme.set_highlights(config.opts)
     theme.link_highlight()
+    vscode.apply_treesitter_query_extends()
 
     if config.opts.group_overrides then
         for group, val in pairs(config.opts['group_overrides']) do
