@@ -39,7 +39,7 @@
 @keyword.exception, fg=#AF00DB
 @keyword.function, fg=#0000FF
 @keyword.import, fg=#AF00DB
-@keyword.import.php, fg=#AF00DB
+@keyword.import.php, fg=#0000FF
 @keyword.modifier, fg=#0000FF
 @keyword.operator, fg=#343434
 @keyword.repeat, fg=#AF00DB
@@ -60,7 +60,7 @@
 @lsp.type.macro, fg=#267F99
 @lsp.type.member, fg=#795E26
 @lsp.type.method, fg=#795E26
-@lsp.type.namespace, fg=#16825D
+@lsp.type.namespace, fg=#343434
 @lsp.type.parameter, fg=#001080
 @lsp.type.property, fg=#001080
 @lsp.type.struct, fg=#16825D
@@ -94,13 +94,13 @@
 @modifier, fg=#001080
 @module, fg=#16825D
 @module.builtin, fg=#0000FF
-@module.php, fg=#16825D
+@module.php, fg=#343434
 @namespace, fg=#16825D
 @number, fg=#098658
 @number.float, fg=#098658
 @operator, fg=#343434
 @parameter, fg=#001080
-@php.namespace, fg=#16825D
+@php.namespace, fg=#343434
 @property, fg=#001080
 @punctuation.bracket, fg=#343434
 @punctuation.delimiter, fg=#343434

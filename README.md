@@ -72,7 +72,7 @@ PHP uses [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (
 On colorscheme load, `after/queries/php/highlights.scm` is applied via `vim.treesitter.query.set()` so
 that:
 
-- `namespace` stays blue; `use` / `return` / `exit` / `yield` are purple; namespace and `use` path segments are teal
+- `use` / `exit` / `yield` stay blue; `return` is purple; namespace path prefixes stay neutral `App\Foo\`, last type segment teal
 - `new ClassName` uses type color (teal), not generic constructor blue
 
 For parity with VS Code **semantic** highlighting, enable LSP semantic tokens (e.g. [Intelephense](https://github.com/bmewburn/vscode-intelephense)):
