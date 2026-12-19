@@ -4,7 +4,7 @@ namespace Foo\Bar;
 //^^^^^^^ @keyword.type
 
 use Foo\Baz as Baaz;
-//^ @keyword
+//^ @keyword.import
 //          ^^ @keyword.operator
 
 class B extends A implements T
@@ -22,5 +22,5 @@ class B extends A implements T
 //                              ^^^^^^^^^^^^^^^^^^^^^ @variable
 //                                                      ^^^^ @constant.builtin
     return [];
-//  ^^^^^^ @keyword
+//  ^^^^^^ @keyword.return
 }

@@ -3,7 +3,7 @@
 namespace App\Verification\Http\Requests;
 
 use App\Verification\Data\VerifyData;
-//^ @keyword
+//^ @keyword.import
 //  ^^^ @php.namespace
 //      ^^^ @php.namespace
 //              ^^^^^^^^^^ @type
@@ -15,7 +15,7 @@ class AfterCheckoutVerifyRequest extends BaseRequest implements VerifyData
 //                                                          ^^^^^^^^^^ @type
 {
     use ShopifyVerifyParams, WithAuthorizeRequest;
-//  ^^^ @keyword
+//  ^^^ @keyword.import
 //      ^^^^^^^^^^^^^^^^^^^ @type
 //                           ^^^^^^^^^^^^^^^^^^^^ @type
 
